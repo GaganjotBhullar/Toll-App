@@ -1,0 +1,38 @@
+<nav>
+    <div class="profile">
+        <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/50/user.png" alt="user" />
+        <div class="text">
+            <h1>User</h1>
+            <p>user@test.com</p>
+        </div>
+    </div>
+</nav>
+
+<body>
+    <div class="content">
+        <svg _ngcontent-ng-c3216600953="" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor"
+            stroke-width="1.5">
+            <path _ngcontent-ng-c3216600953="" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline _ngcontent-ng-c3216600953="" points="14,2 14,8 20,8"></polyline>
+            <line _ngcontent-ng-c3216600953="" x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline _ngcontent-ng-c3216600953="" points="9,15 12,12 15,15"></polyline>
+        </svg>
+        <h1>Upload Transaction File</h1>
+        <h3>Select an Excel or CSV file to analyze toll transaction data</h3>
+
+        <div class="upload-container">
+            <input type="file" #fileInput hidden accept=".xlsx,.xls,.csv" (change)="onFileSelected($event)">
+            <button (click)="fileInput.click()">
+                <svg _ngcontent-ng-c3216600953="" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path _ngcontent-ng-c3216600953="" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline _ngcontent-ng-c3216600953="" points="7,10 12,15 17,10"></polyline>
+                    <line _ngcontent-ng-c3216600953="" x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <h2>Choose File</h2>
+            </button>
+            <p>Supported formats : Excel (.xlsx,.xls) and CSV files</p>
+
+        </div>
+    </div>
+</body>

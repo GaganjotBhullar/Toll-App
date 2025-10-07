@@ -1,0 +1,257 @@
+body,
+html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: auto;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: auto;
+    background: linear-gradient(315deg, rgba(101, 0, 94, 1) 3%, rgba(60, 132, 206, 1) 38%, rgba(48, 238, 226, 1) 68%, rgba(255, 25, 25, 1) 98%);
+    animation: gradient 15s ease infinite;
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 100%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+.wave {
+    background: rgb(255 255 255 / 25%);
+    border-radius: 1000% 1000% 0 0;
+    position: fixed;
+    width: 200%;
+    height: 12em;
+    animation: wave 10s -3s linear infinite;
+    transform: translate3d(0, 0, 0);
+    opacity: 0.8;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.wave:nth-of-type(2) {
+    bottom: -1.25em;
+    animation: wave 18s linear reverse infinite;
+    opacity: 0.8;
+}
+
+.wave:nth-of-type(3) {
+    bottom: -2.5em;
+    animation: wave 20s -1s reverse infinite;
+    opacity: 0.9;
+}
+
+@keyframes wave {
+    2% {
+        transform: translateX(1);
+    }
+
+    25% {
+        transform: translateX(-25%);
+    }
+
+    50% {
+        transform: translateX(-50%);
+    }
+
+    75% {
+        transform: translateX(-25%);
+    }
+
+    100% {
+        transform: translateX(1);
+    }
+}
+
+.container {
+
+    text-align: center;
+    color: white;
+
+
+
+}
+
+.logo {
+    position: relative;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0;
+    margin: auto;
+    margin-top: 40px;
+    overflow: hidden;
+    transition: transform 0.3s ease-out;
+    background: transparent;
+    box-shadow: 5.0px 10.1px 10.1px hsl(0deg 0% 0% / 0.34);
+}
+
+.logo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+.logo svg {
+    position: relative;
+    fill: currentColor;
+}
+
+.logo:hover {
+
+    transform: translateY(-3px);
+}
+
+.sign-container {
+    border: 1px solid transparent;
+    border-radius: 15px;
+    width: 500px;
+    height: 300px;
+    margin: auto;
+    background: transparent;
+    transition: transform 0.3s ease-out;
+
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+.sign-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    filter: blur(50px);
+    pointer-events: none;
+
+}
+
+.sign-container:hover {
+
+    transform: translateY(-3px);
+}
+
+.S-options {
+    border: 1px solid transparent;
+    border-radius: 15px;
+    background: transparent;
+    width: 400px;
+    margin: auto;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease-out;
+    height: 90px;
+    color: white;
+    cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+}
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.S-options:hover {
+
+    transform: translateY(-3px) !important;
+
+}
+
+.S-options h3,
+.S-options p {
+    margin: 3px;
+}
+
+.S-options::before {
+    pointer-events: none;
+}
+.appFeature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px; 
+  width: 480px; 
+  margin: 30px auto ;
+  background: transparent;
+  border-radius: 15px;
+  box-shadow: rgba(0,0,0,0.2) 0px 8px 24px;
+  color: white;
+  padding: 32px 18px;
+}
+
+.f-options {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.02); 
+  box-shadow: rgba(0,0,0,0.1) 0px 2px 6px;
+  padding: 8px 12px;
+  height: 90px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.f-options h5 {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+}
+
+.f-options p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.9;
+  color: gainsboro;
+}
+.appFeature h3{
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+}
+.icon{
+   
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+#lightning{
+     background:  linear-gradient(135deg,#ff9500,#ff6b00);
+}
+#monitor{
+    background: linear-gradient(135deg, rgb(52, 199, 89), rgb(48, 164, 108));
+}
+#dollar{
+    background: linear-gradient(135deg, rgb(50, 215, 75), rgb(40, 205, 65));
+}
+#graph{
+    background: linear-gradient(135deg, rgb(0, 122, 255), rgb(0, 86, 204));
+}

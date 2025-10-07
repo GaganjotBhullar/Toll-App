@@ -1,0 +1,134 @@
+<nav>
+
+  <div class="component-block">
+    <div class="navComponent" id="buses">
+      <div id="monitor" class="icon">
+        <svg _ngcontent-ng-c2430361753="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+          stroke-width="2.5">
+          <rect _ngcontent-ng-c2430361753="" x="1" y="3" width="15" height="13"></rect>
+          <path _ngcontent-ng-c2430361753="" d="m16 8 2 2-2 2"></path>
+          <path _ngcontent-ng-c2430361753="" d="m21 12H7"></path>
+        </svg>
+
+      </div>
+      <div class="text-block">
+        <span>{{totalBuses}}</span>
+        <span>Buses</span>
+      </div>
+    </div>
+    <div class="navComponent" id="total">
+      <div class="icon" id="dollar">
+        <svg _ngcontent-ng-c2430361753="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+          stroke-width="2.5">
+          <path _ngcontent-ng-c2430361753="" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+
+      </div>
+      <div class="text-block">
+        <span>₹{{totalAmount}}</span>
+        <span>Total</span>
+      </div>
+    </div>
+    <div class="navComponent" id="refunds">
+      <div class="icon" id="clock">
+        <svg _ngcontent-ng-c3216600953="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <path _ngcontent-ng-c3216600953="" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path _ngcontent-ng-c3216600953="" d="M3 3v5h5"></path>
+          <path _ngcontent-ng-c3216600953="" d="M12 7v5l4 2"></path>
+        </svg>
+      </div>
+      <div class="text-block">
+        <span style="color: red;">₹{{totalRefund}}</span>
+        <span>Refund</span>
+      </div>
+    </div>
+  </div>
+  <button class="report-button" (click)="downloadReport()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M4 4h16v16H4z" />
+      <path d="M8 2v4" />
+      <path d="M16 2v4" />
+      <path d="M4 10h16" />
+    </svg>
+    Create Report
+  </button>
+
+  <div class="profile">
+    <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/50/user.png" alt="user" />
+    <div class="text">
+      <h1>User</h1>
+      <p>user@test.com</p>
+    </div>
+  </div>
+</nav>
+
+
+
+<ng-container *ngIf="uniqueNumberPlates.length > 0; else noData">
+  <div class="sideMenu">
+    <div class="numPlates" *ngFor="let plate of uniqueNumberPlates" (click)="selectPlate(plate)"
+      [class.active]="plate === selectedPlate"
+       >
+      {{ plate }}
+ 
+    </div>
+  </div>
+
+  <div class="mainContent">
+    <ng-container *ngIf="selectedPlate; else emptyState">
+
+      <div class="tollTabs">
+        <button *ngFor="let toll of selected_Plate_Toll" (click)="selectToll(toll)"
+          [class.active]="toll === selectedToll">
+          {{ toll }}
+        </button>
+      </div>
+
+      <table *ngIf="selectedToll" class="transactionTable">
+        <thead>
+          <tr>
+            <th>Transaction Id</th>
+            <th>Amount</th>
+            <th>Date&Time</th>
+            <th>Toll Entry</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tx of tollTransactions" [ngStyle]="{
+      'color': tx.__status === 'refund' ? 'red' : 'black',
+      'font-weight': tx.__status === 'refund' ? 'bold' : 'normal'
+    }" >
+            <td>{{ tx['TRANSACTIONID'] }}</td>
+
+            <td >
+              {{ tx['AMOUNT IN RS'] }}
+              <span *ngIf="tx.__status === 'refund'"> ({{tx.__refundAmount/2}})</span>
+            </td>
+
+            <td>{{ tx.__fullDateTime }}</td>
+            <td>{{ tx['VEHICLETRANSACTIONAT'] }}</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </ng-container>
+    <ng-template #emptyState>
+      <div class="emptyState">
+        <h2>Select a Bus</h2>
+        <p>Choose a bus from the fleet overview to view toll gate details</p>
+      </div>
+    </ng-template>
+  </div>
+</ng-container>
+
+<ng-template #noData>
+  <div class="mainContent">
+    <div class="emptyState">
+      <h2>No Data</h2>
+      <p>No vehicle number plates to display.</p>
+    </div>
+  </div>
+</ng-template>
